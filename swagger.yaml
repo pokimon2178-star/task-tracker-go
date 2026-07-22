@@ -1,0 +1,87 @@
+openapi: 3.0.0
+info:
+  title: Task Tracker API
+  description: REST API сервиса задач на Чистой Архитектуре (Go + SQLite)
+  version: 1.0.0
+paths:
+  /tasks:
+    get:
+      summary: Получить список всех задач
+      responses:
+        '200':
+          description: Успешный ответ со списком задач
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+        '500':
+          description: Ошибка базы данных
+
+    post:
+      summary: Создать новую задачу
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Купить молоко
+      responses:
+        '201':
+          description: Задача успешно создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Неверный JSON
+
+    put:
+      summary: Отметить задачу как выполненную
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+          example: 1
+      responses:
+        '200':
+          description: Статус обновлен
+        '400':
+          description: Некорректный ID
+
+    delete:
+      summary: Удалить задачу по ID
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+          example: 1
+      responses:
+        '200':
+          description: Задача удалена
+        '400':
+          description: Некорректный ID
+
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Изучить Swagger
+        done:
+          type: boolean
+          example: false
